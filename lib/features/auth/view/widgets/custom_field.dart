@@ -1,0 +1,29 @@
+import 'package:flutter/material.dart';
+
+class CustomField extends StatelessWidget {
+  const CustomField({
+    required this.controller,
+    required this.hintText,
+    this.isObscureText = false,
+    super.key,
+  });
+
+  final String hintText;
+  final TextEditingController controller;
+  final bool isObscureText;
+  @override
+  Widget build(BuildContext context) {
+    return TextFormField(
+      obscureText: isObscureText,
+      decoration: InputDecoration(
+        hintText: hintText,
+      ),
+      validator: (value) {
+        if (value!.trim().isEmpty) {
+          return "$hintText is missing";
+        }
+        return null;
+      },
+    );
+  }
+}
